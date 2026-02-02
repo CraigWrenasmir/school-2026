@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back to School 2026: AI for Inclusion - Visual Guide</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            color-scheme: light;
+
+            /* SNES-inspired palette */
+            --lavender: #9090c0;
+            --lavender-deep: #6b6b9d;
+            --snes-red: #d64a4a;
+            --snes-yellow: #e8c547;
+            --snes-green: #5ab97a;
+            --snes-blue: #5a7ec2;
+
+            /* Neutral tones for text */
+            --text-dark: #2a2a3a;
+            --text-mid: #5a5a6a;
+            --text-light: #8a8a9a;
+
+            /* Glass effect */
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(144, 144, 192, 0.3);
+            --glass-shadow: rgba(107, 107, 157, 0.15);
+
+            /* Page background */
+            --page-bg: #f6f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--page-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .terminal-header {
+            font-family: 'Space Mono', monospace;
+            color: var(--lavender-deep);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            max-width: 700px;
+            margin: 0 auto 20px;
+        }
+
+        .hero .author {
+            font-family: 'Space Mono', monospace;
+            color: var(--lavender-deep);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        /* Panel styling */
+        .panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 4px 24px var(--glass-shadow),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        .panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 4px;
+            border-radius: 0 0 4px 4px;
+            background: linear-gradient(
+                90deg,
+                var(--snes-red) 0%,
+                var(--snes-red) 25%,
+                var(--snes-yellow) 25%,
+                var(--snes-yellow) 50%,
+                var(--snes-green) 50%,
+                var(--snes-green) 75%,
+                var(--snes-blue) 75%,
+                var(--snes-blue) 100%
+            );
+            opacity: 0.8;
+        }
+
+        /* Navigation Cards */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .nav-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 24px var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            border-radius: 0 0 3px 3px;
+            opacity: 0.8;
+        }
+
+        .nav-card.knowing::before {
+            background: var(--snes-blue);
+        }
+
+        .nav-card.executive::before {
+            background: var(--snes-red);
+        }
+
+        .nav-card.creative::before {
+            background: var(--snes-yellow);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px var(--glass-shadow);
+        }
+
+        .nav-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .nav-card h3 {
+            font-family: 'Space Mono', monospace;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .nav-card p {
+            font-size: 0.9rem;
+            color: var(--text-mid);
+        }
+
+        /* Section Headers */
+        .section-header {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--lavender-deep);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 50px 0 20px 0;
+        }
+
+        h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Quote boxes */
+        .quote-panel {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--lavender-deep) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+            position: relative;
+            box-shadow: 0 4px 24px rgba(144, 144, 192, 0.3);
+        }
+
+        .quote-panel::before {
+            content: '';
+            font-size: 4em;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Tool Showcase */
+        .tool-preview {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 30px 0;
+            box-shadow: 0 4px 24px var(--glass-shadow);
+            position: relative;
+        }
+
+        .tool-preview::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 4px;
+            border-radius: 0 0 4px 4px;
+            background: linear-gradient(
+                90deg,
+                var(--snes-red) 0%,
+                var(--snes-red) 25%,
+                var(--snes-yellow) 25%,
+                var(--snes-yellow) 50%,
+                var(--snes-green) 50%,
+                var(--snes-green) 75%,
+                var(--snes-blue) 75%,
+                var(--snes-blue) 100%
+            );
+            opacity: 0.8;
+        }
+
+        .tool-header {
+            background: rgba(144, 144, 192, 0.1);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0.9;
+        }
+
+        .status-dot.red { background-color: var(--snes-red); }
+        .status-dot.yellow { background-color: var(--snes-yellow); }
+        .status-dot.green { background-color: var(--snes-green); }
+
+        .tool-title {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--lavender-deep);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-left: auto;
+        }
+
+        .tool-content {
+            padding: 30px;
+        }
+
+        .tool-content h4 {
+            font-family: 'Space Mono', monospace;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .tool-content p {
+            color: var(--text-mid);
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .tool-mockup {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .tool-mockup label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--lavender-deep);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .tool-mockup input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 1);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+        }
+
+        .tool-mockup input::placeholder {
+            color: var(--text-light);
+        }
+
+        .tool-mockup .mockup-btn {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 8px;
+            background: var(--lavender);
+            color: white;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .tool-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 24px;
+            background: var(--lavender);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .tool-link:hover {
+            background: var(--lavender-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(144, 144, 192, 0.4);
+        }
+
+        /* Flow Steps */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .flow-step {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            min-width: 150px;
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .step-number {
+            background: var(--lavender);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .flow-step strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .flow-step p {
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+
+        .flow-arrow {
+            font-size: 2em;
+            color: var(--lavender);
+        }
+
+        /* Key Points Grid */
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .point-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .point-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .point-card h4 {
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .point-card p {
+            color: var(--text-mid);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Project Cards */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 24px var(--glass-shadow);
+            position: relative;
+        }
+
+        .project-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 3px;
+            border-radius: 0 0 3px 3px;
+            background: linear-gradient(90deg, var(--snes-yellow) 0%, var(--snes-red) 100%);
+            opacity: 0.8;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px var(--glass-shadow);
+        }
+
+        .project-header {
+            background: rgba(144, 144, 192, 0.1);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 20px;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .project-body {
+            padding: 25px;
+        }
+
+        .project-body p {
+            margin-bottom: 12px;
+            color: var(--text-mid);
+            font-size: 0.95rem;
+        }
+
+        .project-body strong {
+            color: var(--text-dark);
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--lavender);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .project-link:hover {
+            background: var(--lavender-deep);
+            transform: translateY(-2px);
+        }
+
+        /* Takeaways Section */
+        .takeaways {
+            background: linear-gradient(135deg, var(--snes-green) 0%, var(--snes-blue) 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            margin: 50px 0;
+            box-shadow: 0 8px 32px rgba(90, 185, 122, 0.3);
+        }
+
+        .takeaways h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .takeaway-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .takeaway-card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .takeaway-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+
+        .takeaway-card p {
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 20px;
+        }
+
+        .footer-line {
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            color: var(--text-light);
+            letter-spacing: 3px;
+            margin: 20px 0;
+        }
+
+        .footer a {
+            color: var(--lavender-deep);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Resources */
+        .resources {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .resource-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .resource-card h4 {
+            font-family: 'Space Mono', monospace;
+            color: var(--lavender-deep);
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .resource-card a {
+            color: var(--lavender-deep);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="terminal-header">/// VISUAL GUIDE ///</div>
+            <h1>Back to School 2026: AI for Inclusion</h1>
+            <p class="subtitle">A visual companion to the LinkedIn article: <a href="https://www.linkedin.com/pulse/back-school-practical-ai-ideas-inclusion-craig-smith-ii2qc/" target="_blank" style="color: var(--lavender-deep); text-decoration: none; font-weight: 600;">Read Here</a></p>
+            <p class="author">by Craig Smith</p>
+        </div>
+
+        <div class="nav-grid">
+            <div class="nav-card knowing" onclick="document.getElementById('knowing').scrollIntoView({behavior: 'smooth'})">
+                <div class="icon">👥</div>
+                <h3>Getting to Know Students</h3>
+                <p>Individual & class constellation approaches</p>
+            </div>
+            <div class="nav-card executive" onclick="document.getElementById('executive').scrollIntoView({behavior: 'smooth'})">
+                <div class="icon">🧠</div>
+                <h3>Executive Functioning</h3>
+                <p>Scaffolds for teachers & tools for students</p>
+            </div>
+            <div class="nav-card creative" onclick="document.getElementById('creative').scrollIntoView({behavior: 'smooth'})">
+                <div class="icon">🎨</div>
+                <h3>Creative Potentials</h3>
+                <p>Real projects & imaginative possibilities</p>
+            </div>
+        </div>
+
+        <div class="quote-panel">
+            Across Australia, this week and last, many of our teachers and students returned to the classroom to welcome in the new school year. My two children did, too (Year 1 and Year 11, vastly different experiences in many ways, and so existentially similar in others). As always, the interplay between technology and its human applications will be an ongoing dialogue.
+        </div>
+
+        <!-- SECTION 1: Getting to Know Students -->
+        <div id="knowing">
+            <div class="section-header">// Section 01: Getting to Know Students</div>
+            <h2>Building the Foundation</h2>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    Getting to know our class is <strong style="color: var(--text-dark);">the foundation setter</strong> for how we understand the strengths and interests of our students from the very beginning, as well as their communication preferences, emotional frequencies, and a host of useful pedagogical details.
+                </p>
+            </div>
+
+            <h3 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); font-size: 0.9rem; letter-spacing: 1px; margin: 30px 0 20px;">Two Complementary Approaches</h3>
+
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <strong>Individual Level</strong>
+                    <p>Understanding each student's unique profile</p>
+                </div>
+                <div class="flow-arrow">+</div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <strong>Class Constellation</strong>
+                    <p>Mapping shared themes across the group</p>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); font-size: 0.9rem; letter-spacing: 1px; margin: 40px 0 20px;">Individual Discovery: Three Windows</h3>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    These three windows can be soft prompts for revealing the strengths and interests of our students. Then, you can tailor curriculum outcomes in relation to these capacities.
+                </p>
+            </div>
+
+            <div class="key-points">
+                <div class="point-card">
+                    <h4>🪟 Window 1</h4>
+                    <p>A thing I could talk about for hours</p>
+                </div>
+                <div class="point-card">
+                    <h4>🪟 Window 2</h4>
+                    <p>A thing I want to get better at</p>
+                </div>
+                <div class="point-card">
+                    <h4>🪟 Window 3</h4>
+                    <p>A kind of problem I like solving (or challenge I look forward to)</p>
+                </div>
+            </div>
+
+            <div class="quote-panel">
+                Alternative prompt: If your mind was a room, what's in it?
+                <br><br>
+                <small style="opacity: 0.9; font-size: 0.9rem;">This can reveal sensory preferences, aesthetic leanings, systems-thinking, narrative instincts, humour, and quirks.</small>
+            </div>
+
+            <!-- Strengths & Interests Tool Preview -->
+            <div class="tool-preview">
+                <div class="tool-header">
+                    <div class="status-dots">
+                        <div class="status-dot red"></div>
+                        <div class="status-dot yellow"></div>
+                        <div class="status-dot green"></div>
+                    </div>
+                    <div class="tool-title">Strengths & Interests System v2.0</div>
+                </div>
+                <div class="tool-content">
+                    <h4>Idea Generator</h4>
+                    <p><strong>Interest-based learning can spark imagination and focus.</strong> Enter a student's interest and your class topic, and this tool will generate ten ideas for connecting them.</p>
+
+                    <div class="tool-mockup">
+                        <label>Student's Interest</label>
+                        <input type="text" placeholder="e.g. dinosaurs, space..." readonly>
+
+                        <label>Class Topic</label>
+                        <input type="text" placeholder="e.g. mapping, shapes..." readonly>
+
+                        <button class="mockup-btn">Generate Ideas</button>
+                    </div>
+
+                    <a href="https://tools.theuniversalsandpit.org/interests" class="tool-link" target="_blank">Try the Tool for Yourself →</a>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); font-size: 0.9rem; letter-spacing: 1px; margin: 40px 0 20px;">Class Constellation: Shared Atmospheres</h3>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    In the first month of school, there is an opportunity to understand the broad constellation of the class and some of the shared themes and preferences that may exist across it. The following is an approach to learn about your class in a way that AI can then help you further reflect and focus on.
+                </p>
+            </div>
+
+            <div class="flow-container">
+                <div class="flow-step">
+                    <div class="step-number">1</div>
+                    <strong>Low-Pressure Questions</strong>
+                    <p>Describe a place you feel calm, etc.</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-number">2</div>
+                    <strong>Anonymous Responses</strong>
+                    <p>Students share freely</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-number">3</div>
+                    <strong>AI Analysis</strong>
+                    <p>Find shared themes & patterns</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="step-number">4</div>
+                    <strong>Classroom Mood-Map</strong>
+                    <p>Universal design aligned with needs</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h4 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); margin-bottom: 15px; font-size: 0.9rem; letter-spacing: 1px;">Example AI Prompt:</h4>
+                <p style="font-style: italic; color: var(--text-mid); line-height: 1.8;">
+                    "Find the shared themes, interests, emotional textures, and communication preferences emerging across this class. Do not make assumptions about individuals. Only describe group-level patterns and possibilities for connection."
+                </p>
+            </div>
+
+            <div class="panel" style="background: rgba(144, 144, 192, 0.1);">
+                <h4 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); margin-bottom: 15px; font-size: 0.9rem; letter-spacing: 1px;">Example Classroom Mood-Map Results:</h4>
+                <ul style="color: var(--text-mid); line-height: 2; margin-left: 20px;">
+                    <li>Many students feel regulated by quiet outdoor spaces</li>
+                    <li>Curiosity clusters around gaming, animals, building things, music</li>
+                    <li>A strong preference for calm, private encouragement rather than public attention</li>
+                    <li>A surprising number of students describing themselves through movement and sensory language</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECTION 2: Executive Functioning -->
+        <div id="executive">
+            <div class="section-header">// Section 02: Executive Functioning Support</div>
+            <h2>Scaffolds & Self-Support</h2>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    <strong style="color: var(--text-dark);">The goal:</strong> Build executive functioning scaffolds into lessons from the beginning AND give students tools to support their own needs as they arise.
+                </p>
+            </div>
+
+            <h3 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); font-size: 0.9rem; letter-spacing: 1px; margin: 30px 0 20px;">For Teachers: Task Analysis</h3>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    The way this Executive Functioning Task Analysis tool works is simple - you can either type a description of your planned classroom academic task, or upload a task as a document, and then choose the age of the students in your classroom. Then, the tool will readily provide you with the executive functioning skills required and suggested scaffolds to be designed into the lesson.
+                </p>
+            </div>
+
+            <!-- Task Analysis Tool Preview -->
+            <div class="tool-preview">
+                <div class="tool-header">
+                    <div class="status-dots">
+                        <div class="status-dot red"></div>
+                        <div class="status-dot yellow"></div>
+                        <div class="status-dot green"></div>
+                    </div>
+                    <div class="tool-title">Executive Functioning Task Analyser</div>
+                </div>
+                <div class="tool-content">
+                    <h4>Task Analysis</h4>
+                    <p><strong>How it works:</strong></p>
+
+                    <div class="key-points" style="margin: 20px 0;">
+                        <div class="point-card">
+                            <h4>📝 Input</h4>
+                            <p>Type or upload a classroom task + student age</p>
+                        </div>
+                        <div class="point-card">
+                            <h4>🎯 Output</h4>
+                            <p>Summary, EF skills required, challenge areas, suggested scaffolds</p>
+                        </div>
+                    </div>
+
+                    <a href="https://tools.theuniversalsandpit.org/task-analysis" class="tool-link" target="_blank">Analyse a Task →</a>
+                </div>
+            </div>
+
+            <div class="quote-panel">
+                For both early career and established educators, these can be useful thinking points to help link into the planning and reflection phase of your lesson curation, to ensure the right scaffolds and supports are in place from the start.
+            </div>
+
+            <h3 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); font-size: 0.9rem; letter-spacing: 1px; margin: 40px 0 20px;">For Students: Self-Support Tools</h3>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    Floating Thoughts is a new tool I have created to give students the ability to quickly chunk the components of a task as they're working on it, and then colour code and rearrange those chunks, into a sequence that works well for them.
+                </p>
+            </div>
+
+            <!-- Floating Thoughts Tool Preview -->
+            <div class="tool-preview">
+                <div class="tool-header">
+                    <div class="status-dots">
+                        <div class="status-dot red"></div>
+                        <div class="status-dot yellow"></div>
+                        <div class="status-dot green"></div>
+                    </div>
+                    <div class="tool-title">Floating Thoughts</div>
+                </div>
+                <div class="tool-content">
+                    <h4>Floating Thoughts Tool</h4>
+                    <p><strong>How it works:</strong></p>
+
+                    <div class="flow-container" style="margin: 20px 0;">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <strong>Type Task</strong>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <strong>Chunk into 5-6 Parts</strong>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <strong>Color Code</strong>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <strong>Rearrange</strong>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">5</div>
+                            <strong>Generate Output</strong>
+                        </div>
+                    </div>
+
+                    <a href="https://tools.theuniversalsandpit.org/floating-thoughts" class="tool-link" target="_blank">Try Floating Thoughts →</a>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h4 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); margin-bottom: 20px; font-size: 0.9rem; letter-spacing: 1px;">Executive Functioning Skills Supported:</h4>
+                <div class="key-points">
+                    <div class="point-card" style="background: rgba(144, 144, 192, 0.1);">
+                        <p>✓ Task Initiation</p>
+                    </div>
+                    <div class="point-card" style="background: rgba(144, 144, 192, 0.1);">
+                        <p>✓ Planning</p>
+                    </div>
+                    <div class="point-card" style="background: rgba(144, 144, 192, 0.1);">
+                        <p>✓ Time Management</p>
+                    </div>
+                    <div class="point-card" style="background: rgba(144, 144, 192, 0.1);">
+                        <p>✓ Metacognition</p>
+                    </div>
+                    <div class="point-card" style="background: rgba(144, 144, 192, 0.1);">
+                        <p>✓ Persistence</p>
+                    </div>
+                    <div class="point-card" style="background: rgba(144, 144, 192, 0.1);">
+                        <p>✓ Flexibility</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: Creative Potentials -->
+        <div id="creative">
+            <div class="section-header">// Section 03: Creative Potentials</div>
+            <h2>Making Imagination Manifest</h2>
+
+            <div class="panel">
+                <p style="font-size: 1.05rem; color: var(--text-mid); line-height: 1.8;">
+                    <strong style="color: var(--text-dark);">The philosophy:</strong> Embracing AI's creative possibilities while maintaining awareness of cultural, developmental, and ethical challenges through human-centered approaches.
+                </p>
+            </div>
+
+            <div class="quote-panel">
+                The capacity to make manifest our imaginative wanderings is in a whole new realm with the tools available to us in 2026 (and it's only the very beginning of the year..).
+            </div>
+
+            <h3 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); font-size: 0.9rem; letter-spacing: 1px; margin: 40px 0 20px;">Real Projects from Summer 2026</h3>
+
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-header">🚴 Ridin' Newcastle</div>
+                    <div class="project-body">
+                        <p>A pixel art Atari 2600 inspired video game where you ride a bike around different locations and collect gold icons</p>
+                        <p><strong>Tools:</strong> ChatGPT Codex</p>
+                        <p><strong>Context:</strong> Created while riding bikes around the city</p>
+                        <a href="https://www.wrenasmir.com/ridinnewcastle" class="project-link" target="_blank">Play the Game</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">🚶 Local History Game</div>
+                    <div class="project-body">
+                        <p>A walking game set in the park across from home, exploring local history</p>
+                        <p><strong>Tools:</strong> Tiled (freeware), paid artist assets, manual coding, Claude Code for HTML deployment</p>
+                        <p><strong>Learning:</strong> Game engine operation, coding, GitHub deployment</p>
+                        <a href="https://craigwrenasmir.github.io/newcastle-walkable-map/" class="project-link" target="_blank">Play the Game</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">🗣️ Moogani Language</div>
+                    <div class="project-body">
+                        <p>An invented language created during an exploration of Glenrock Reserve</p>
+                        <p><strong>Process:</strong> Recorded words → Claude Code → Simple website for remembering translations</p>
+                        <p><strong>Purpose:</strong> Cultural imagination and environmental connection</p>
+                        <a href="https://craigwrenasmir.github.io/moogani/" class="project-link" target="_blank">Explore Moogani</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h4 style="font-family: 'Space Mono', monospace; color: var(--lavender-deep); margin-bottom: 20px; font-size: 0.9rem; letter-spacing: 1px;">Other Creative Possibilities:</h4>
+                <div class="key-points">
+                    <div class="point-card">
+                        <p>🎬 Movie Making</p>
+                    </div>
+                    <div class="point-card">
+                        <p>📖 Storytelling</p>
+                    </div>
+                    <div class="point-card">
+                        <p>🥽 Augmented Reality</p>
+                    </div>
+                    <div class="point-card">
+                        <p>🌱 Gardening Tools</p>
+                    </div>
+                    <div class="point-card">
+                        <p>🎮 Interactive Play</p>
+                    </div>
+                    <div class="point-card">
+                        <p>🎵 Live Music Performance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAKEAWAYS -->
+        <div class="takeaways">
+            <h2>Key Takeaways for 2026</h2>
+            <div class="takeaway-grid">
+                <div class="takeaway-card">
+                    <h3>🎯 Foundation First</h3>
+                    <p>Getting to know students - individually and as a class constellation - sets the stage for everything else</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>🔧 Scaffold & Empower</h3>
+                    <p>Build executive functioning supports into lessons AND give students their own tools</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>✨ Create Together</h3>
+                    <p>AI opens unprecedented creative potentials when approached with human-centered ethics</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>🌍 Universal Design</h3>
+                    <p>Use insights to create learning environments that work for diverse needs from the start</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>🔄 Iterate Continuously</h3>
+                    <p>Keep exploring, sharing, and refining approaches throughout the year</p>
+                </div>
+                <div class="takeaway-card">
+                    <h3>🤝 Community Learning</h3>
+                    <p>Share projects, feedback, questions, and ideas with each other</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESOURCES -->
+        <div class="panel">
+            <h2 style="text-align: center; margin-bottom: 30px;">Resources & Links</h2>
+            <div class="resources">
+                <div class="resource-card">
+                    <h4>🛠️ Tools Platform</h4>
+                    <a href="https://tools.theuniversalsandpit.org" target="_blank">Universal Sandpit Tools</a>
+                </div>
+                <div class="resource-card">
+                    <h4>📝 Deep Dives</h4>
+                    <a href="https://theuniversalsandpit.substack.com" target="_blank">Substack Newsletter</a>
+                </div>
+                <div class="resource-card">
+                    <h4>📄 Original Article</h4>
+                    <a href="https://www.linkedin.com/pulse/back-school-practical-ai-ideas-inclusion-craig-smith-ii2qc/" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <p style="font-size: 1.1rem; margin-bottom: 15px; font-weight: 500;">Best wishes for the early weeks of Term 1</p>
+            <p style="color: var(--text-mid);">Feel free to get in touch with feedback, questions, or thoughts</p>
+            <div class="footer-line">/// HAVE A NICE DAY ///</div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Stagger panel animations
+        const panels = document.querySelectorAll('.panel, .tool-preview, .project-card');
+        panels.forEach((panel, index) => {
+            panel.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
